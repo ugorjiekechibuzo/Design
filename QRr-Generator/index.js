@@ -1,0 +1,67 @@
+document.addEventListener('DOMContentLoaded', () => {
+  const user_name = document.querySelector(".user-name");
+  const user_email = document.querySelector(".user-email");
+  const user_phone = document.querySelector(".user-phone");
+  const generateCodeButton = document.querySelector(".generate-qr-code");
+  let qrImage = document.querySelector(".qr-image");
+  const loading = document.querySelector(".loading");
+
+
+  generateCodeButton.addEventListener("click", () => {
+    qrImage.src = "";
+    let name = user_name.value;
+    let email = user_email.value;
+    let phone = user_phone.value;
+    let data = `Name: ${name}, Email: ${email}, Phone: ${phone}`;
+    let url = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${data}`;
+
+    loading.style.display = "block";
+
+    if(name != "" || email != "" || phone != ""){
+      fetch(url)
+      .then(response => response.blob())
+      //blob is a binary large object containing the images, video, audio and other files
+      .then(blob => {
+        qrImage.src = URL.createObjectURL(blob);
+        loading.style.display = "none";
+      })
+    }else{
+      alert("Please fill in the form");
+      loading.style.display = "none";
+    }
+
+    // URL.revokeObjectURL(blob);
+  });
+
+
+  // generateCodeButton.onclick = async () => {
+  //   qrImage.src = "";
+  //   let name = user_name.value;
+  //   let email = user_email.value;
+  //   let phone = user_phone.value;
+  //   let data = `Name: ${name}, Email: ${email}, Phone: ${phone}`;
+  //   let url = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${data}`;
+  //    console.log(url)
+  //   loading.style.display = "block";
+  //   if (name != "" || email != "" || phone != "") {
+  //     try {
+  //       let response = await fetch(url);
+  //       let blob = await response.blob();
+
+
+  //       //URL.createObjectURL - src or download requires a url and URL.createObjectURL creates a temporary url to be used. Initially it is an objecy i.e. data variable returns an object and it is then converted to url by this method and then passed into image.src
+  //       qrImage.src = URL.createObjectURL(blob);
+  //       loading.style.display = "none";
+  //     } catch (error) {
+  //       console.log(error);
+  //     }
+  //   } else {
+  //     alert("Please fill in the form");
+  //     loading.style.display = "none";
+  //   }
+
+  //   //URL.revokerObjectURL(blob) - It is good for memory management because in large programs, URL.createObjectURL(blob) will create a lot of temporary urls so it will lead to performance issues. Therefore we use this method to revoke unnecessary temporary urls
+  //   URL.revokeObjectURL(blob);
+  // };
+
+});
